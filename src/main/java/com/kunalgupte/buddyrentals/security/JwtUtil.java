@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
@@ -29,7 +30,7 @@ public class JwtUtil {
     /**
      * Generate JWT token for a given UserDetails
      */
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(@Lazy UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
         // Add roles or extra claims if needed
         claims.put("roles", userDetails.getAuthorities());

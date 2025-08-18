@@ -5,11 +5,13 @@ import com.kunalgupte.buddyrentals.dto.UserCreateDto;
 import com.kunalgupte.buddyrentals.dto.UserDto;
 import com.kunalgupte.buddyrentals.entities.User;
 import com.kunalgupte.buddyrentals.entities.valueobjects.Profile;
+import org.springframework.stereotype.Component;
 
+@Component
 public class UserMapper {
 
     // Entity → DTO
-    public static UserDto toDto(User user) {
+    public UserDto toDto(User user) {
         if (user == null) return null;
 
         ProfileDto profileDto = null;
@@ -30,14 +32,15 @@ public class UserMapper {
         return new UserDto(
                 user.getId(),
                 user.getEmail(),
-                user.getEmail(),
+                user.getPassword(),
+                user.getUsername(),
                 user.getRole(),
                 profileDto
         );
     }
 
     // DTO → Entity (for creation)
-    public static User toEntity(UserCreateDto dto) {
+    public static User toEntity(UserDto dto) {
         if (dto == null) return null;
 
         Profile profile = null;

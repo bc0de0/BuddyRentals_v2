@@ -1,10 +1,15 @@
 package com.kunalgupte.buddyrentals.dto;
 
+import com.kunalgupte.buddyrentals.entities.Buddy;
+
 public record VehicleDto(
         Long id,
-        String licenseNumber,
+        String registration,
         String vehicleType,
         String model,
-        String color
-) {}
+        Buddy buddy
+) {
+    public void setBuddyId(Long buddyId) {
+    }
+}
 

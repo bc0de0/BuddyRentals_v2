@@ -1,6 +1,8 @@
 package com.kunalgupte.buddyrentals.controller;
 
 import com.kunalgupte.buddyrentals.dto.*;
+import com.kunalgupte.buddyrentals.service.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,47 +12,91 @@ import java.util.Optional;
 @RequestMapping("/api/admin")
 public class AdminController {
 
-    // User management
+    private final UserService userService;
+    private final BuddyService buddyService;
+    private final BookingService bookingService;
+    private final PaymentService paymentService;
+    private final VehicleService vehicleService;
+
+    @Autowired
+    public AdminController(
+            UserService userService,
+            BuddyService buddyService,
+            BookingService bookingService,
+            PaymentService paymentService,
+            VehicleService vehicleService
+    ) {
+        this.userService = userService;
+        this.buddyService = buddyService;
+        this.bookingService = bookingService;
+        this.paymentService = paymentService;
+        this.vehicleService = vehicleService;
+    }
+
+    // ---------------- User Management ----------------
     @GetMapping("/users")
-    public List<UserDto> getAllUsers() {}
+    public List<UserDto> getAllUsers() {
+        return userService.getAllUsers();
+    }
 
     @GetMapping("/users/{id}")
-    public UserDto getUser(@PathVariable Long id) {}
+    public UserDto getUser(@PathVariable Long id) {
+        return userService.getUserById(id);
+    }
 
     @PostMapping("/users")
-    public UserDto createUser(@RequestBody UserDto user) {}
+    public UserDto createUser(@RequestBody UserDto user) {
+        return userService.createUser(user);
+    }
 
     @PutMapping("/users/{id}")
-    public UserDto updateUser(@PathVariable Long id, @RequestBody UserDto user) {}
+    public UserDto updateUser(@PathVariable Long id, @RequestBody UserDto user) {
+        return userService.updateUser(id, user);
+    }
 
     @DeleteMapping("/users/{id}")
-    public void deleteUser(@PathVariable Long id) {}
+    public void deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+    }
 
-    // Buddy management
+    // ---------------- Buddy Management ----------------
     @GetMapping("/buddies")
-    public List<BuddyDto> getAllBuddies() {}
+    public List<BuddyDto> getAllBuddies() {
+        return buddyService.getAllBuddies();
+    }
 
     @GetMapping("/buddies/{id}")
-    public BuddyDto getBuddy(@PathVariable Long id) {}
+    public BuddyDto getBuddy(@PathVariable Long id) {
+        return buddyService.getBuddyById(id);
+    }
 
-    // Booking oversight
+    // ---------------- Booking Oversight ----------------
     @GetMapping("/bookings")
     public List<BookingDto> getAllBookings(
             @RequestParam Optional<String> status,
             @RequestParam Optional<Long> buddyId,
-            @RequestParam Optional<Long> customerId) {}
+            @RequestParam Optional<Long> customerId) {
 
-    // Payment oversight
+        return bookingService.getAllBookings(status, buddyId, customerId);
+    }
+
+    // ---------------- Payment Oversight ----------------
     @GetMapping("/payments")
     public List<PaymentDto> getAllPayments(
             @RequestParam Optional<String> status,
-            @RequestParam Optional<Long> bookingId) {}
+            @RequestParam Optional<Long> bookingId) {
 
-    // Vehicle management
+        return paymentService.getAllPayments(status, bookingId);
+    }
+
+    // ---------------- Vehicle Management ----------------
     @PostMapping("/vehicles")
-    public VehicleDto addVehicle(@RequestBody VehicleDto vehicle) {}
+    public VehicleDto addVehicle(@RequestBody VehicleDto vehicle) {
+        return vehicleService.addVehicle(vehicle);
+    }
 
     @PutMapping("/vehicles/{id}")
-    public VehicleDto updateVehicle(@PathVariable Long id, @RequestBody VehicleDto vehicle) {}
+    public VehicleDto updateVehicle(@PathVariable Long id, @RequestBody VehicleDto vehicle) {
+        return vehicleService.updateVehicle(id, vehicle);
+    }
 }
-
